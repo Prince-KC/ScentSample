@@ -148,7 +148,7 @@ export default function CustomerAccount({ user, onLogout }) {
                           ))}
                         </div>
                         <div className="order-total">
-                          Rs. {order.totalPrice?.toLocaleString() || "—"}
+                          Rs. {order.totalAmount?.toLocaleString() || "—"}
                         </div>
                       </div>
                       {order.address && (

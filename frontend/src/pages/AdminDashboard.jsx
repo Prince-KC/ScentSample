@@ -102,7 +102,7 @@ export default function AdminDashboard({ onLogout }) {
   };
 
   // ── Stats ─────────────────────────────────────────────────
-  const totalRevenue = orders.reduce((acc, o) => acc + (o.totalPrice || 0), 0);
+  const totalRevenue = orders.reduce((acc, o) => acc + (o.totalAmount || 0), 0);
   const processing = orders.filter((o) => o.orderStatus === "Processing").length;
   const dispatched = orders.filter((o) => o.orderStatus === "Dispatched").length;
   const delivered = orders.filter((o) => o.orderStatus === "Delivered").length;
@@ -383,7 +383,7 @@ function OrderTable({ orders, onStatusChange, onDelete, compact }) {
                 </td>
               )}
               <td style={{ color: "#c8a96e", fontWeight: 700 }}>
-                Rs. {o.totalPrice?.toLocaleString() || "—"}
+                Rs. {o.totalAmount?.toLocaleString() || "—"}
               </td>
               <td>
                 <select
