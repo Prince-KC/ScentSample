@@ -25,7 +25,7 @@ export default function AdminDashboard({ onLogout }) {
   // Product form state
   const EMPTY_FORM = {
     name: "", brand: "", category: "Designer", scentFamily: "Woody Spicy",
-    description: "", price: "", image: "", badge: "Bestseller",
+    description: "", price: "", image: "", hoverImage: "", badge: "Bestseller",
     inStock: true,
     price2ml: "", price5ml: "", price10ml: "",
   };
@@ -125,7 +125,7 @@ export default function AdminDashboard({ onLogout }) {
       name: p.name || "", brand: p.brand || "",
       category: p.category || "Designer", scentFamily: p.scentFamily || "Woody Spicy",
       description: p.description || "", price: p.price || "",
-      image: p.image || "", badge: p.badge || "Bestseller",
+      image: p.image || "", hoverImage: p.hoverImage || "", badge: p.badge || "Bestseller",
       inStock: p.inStock !== false,
       price2ml: p2,
       price5ml: p5,
@@ -172,6 +172,7 @@ export default function AdminDashboard({ onLogout }) {
         description: productForm.description,
         badge: productForm.badge,
         image: productForm.image,
+        hoverImage: productForm.hoverImage,
         inStock: productForm.inStock,
         price: basePrice,
         samplePrices: {
@@ -571,14 +572,26 @@ export default function AdminDashboard({ onLogout }) {
                 </div>
               </div>
 
-              <div className="admin-form-group">
-                <label>Image URL</label>
-                <input
-                  name="image"
-                  placeholder="https://... or /images/..."
-                  value={productForm.image}
-                  onChange={handleProductFormChange}
-                />
+              <div className="admin-form-row">
+                <div className="admin-form-group">
+                  <label>Primary Image URL *</label>
+                  <input
+                    name="image"
+                    required
+                    placeholder="https://... or /images/..."
+                    value={productForm.image}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+                <div className="admin-form-group">
+                  <label>Hover Image URL (Optional)</label>
+                  <input
+                    name="hoverImage"
+                    placeholder="https://... or /images/... (swaps on hover)"
+                    value={productForm.hoverImage}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
               </div>
 
               <div className="admin-form-group">

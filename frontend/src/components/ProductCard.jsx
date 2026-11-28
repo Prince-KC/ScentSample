@@ -58,7 +58,20 @@ const ProductCard = ({
 
       {/* Product Image */}
       <div className="card-image-wrap" onClick={() => onOpenDetails(product)}>
-        <img src={product.image} alt={product.name} className="card-image" loading="lazy" />
+        <img
+          src={product.image}
+          alt={product.name}
+          className={`card-image ${product.hoverImage ? "has-hover" : ""}`}
+          loading="lazy"
+        />
+        {product.hoverImage && (
+          <img
+            src={product.hoverImage}
+            alt={`${product.name} alternate view`}
+            className="card-image card-image-hover"
+            loading="lazy"
+          />
+        )}
       </div>
 
       {/* Content */}

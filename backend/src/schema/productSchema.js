@@ -47,6 +47,10 @@ const productSchema = new Schema(
       type: String,
       default: "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80",
     },
+    hoverImage: {
+      type: String,
+      default: "",
+    },
     rating: {
       type: Number,
       default: 4.8,
