@@ -22,6 +22,18 @@ export default function AdminDashboard({ onLogout }) {
   // Order filter
   const [statusFilter, setStatusFilter] = useState("All");
 
+  // Product form state
+  const EMPTY_FORM = {
+    name: "", brand: "", category: "Designer", scentFamily: "Woody Spicy",
+    description: "", price: "", image: "", badge: "Bestseller",
+    inStock: true,
+  };
+  const [showProductForm, setShowProductForm] = useState(false);
+  const [editingProduct, setEditingProduct] = useState(null); // null = add mode
+  const [productForm, setProductForm] = useState(EMPTY_FORM);
+  const [productFormError, setProductFormError] = useState("");
+  const [productFormLoading, setProductFormLoading] = useState(false);
+
   // Toast
   const [toast, setToast] = useState("");
   const showToast = (msg) => {
@@ -94,6 +106,58 @@ export default function AdminDashboard({ onLogout }) {
       setProducts((prev) => prev.filter((p) => p._id !== id));
       showToast("Product deleted");
     } catch { showToast("Failed to delete product"); }
+  };
+
+  const openAddForm = () => {
+    setEditingProduct(null);
+    setProductForm(EMPTY_FORM);
+    setProductFormError("");
+    setShowProductForm(true);
+  };
+
+  const openEditForm = (p) => {
+    setEditingProduct(p);
+    setProductForm({
+      name: p.name || "", brand: p.brand || "",
+      category: p.category || "Designer", scentFamily: p.scentFamily || "Woody Spicy",
+      description: p.description || "", price: p.price || "",
+      image: p.image || "", badge: p.badge || "Bestseller",
+      inStock: p.inStock !== false,
+    });
+    setProductFormError("");
+    setShowProductForm(true);
+  };
+
+  const handleProductFormChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setProductForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
+  };
+
+  const handleProductFormSubmit = async (e) => {
+    e.preventDefault();
+    setProductFormError("");
+    setProductFormLoading(true);
+    try {
+      const payload = { ...productForm, price: Number(productForm.price) };
+      if (editingProduct) {
+        const res = await axios.patch(`${API}/product/${editingProduct._id}`, payload);
+        if (res.data.success) {
+          setProducts((prev) => prev.map((p) => p._id === editingProduct._id ? res.data.result : p));
+          showToast("Product updated!");
+        }
+      } else {
+        const res = await axios.post(`${API}/product`, payload);
+        if (res.data.success) {
+          setProducts((prev) => [res.data.result, ...prev]);
+          showToast("Product added!");
+        }
+      }
+      setShowProductForm(false);
+    } catch (err) {
+      setProductFormError(err.response?.data?.message || "Something went wrong.");
+    } finally {
+      setProductFormLoading(false);
+    }
   };
 
   const handleLogout = () => {
@@ -224,6 +288,9 @@ export default function AdminDashboard({ onLogout }) {
           <section className="admin-section">
             <div className="admin-section-header-row">
               <h1 className="admin-title">Products <span className="admin-count">{products.length}</span></h1>
+              <button className="admin-btn-primary" onClick={openAddForm}>
+                <i className="fa-solid fa-plus"></i> Add Product
+              </button>
             </div>
             {loadingProducts ? <Loader /> : (
               <div className="admin-table-wrapper">
@@ -257,9 +324,14 @@ export default function AdminDashboard({ onLogout }) {
                         <td><span className="category-pill">{p.category}</span></td>
                         <td>Rs. {p.price}</td>
                         <td>
-                          <button className="table-action-btn danger" onClick={() => deleteProduct(p._id)}>
-                            <i className="fa-solid fa-trash"></i>
-                          </button>
+                          <div style={{ display: "flex", gap: "8px" }}>
+                            <button className="table-action-btn edit" title="Edit Product" onClick={() => openEditForm(p)}>
+                              <i className="fa-solid fa-pen-to-square"></i>
+                            </button>
+                            <button className="table-action-btn danger" title="Delete Product" onClick={() => deleteProduct(p._id)}>
+                              <i className="fa-solid fa-trash"></i>
+                            </button>
+                          </div>
                         </td>
                       </tr>
                     ))}
@@ -316,6 +388,144 @@ export default function AdminDashboard({ onLogout }) {
           </section>
         )}
       </main>
+
+      {/* Product Form Modal (Add / Edit) */}
+      {showProductForm && (
+        <div className="admin-modal-overlay" onClick={() => setShowProductForm(false)}>
+          <div className="admin-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="admin-modal-header">
+              <h2>{editingProduct ? "Edit Perfume Decant" : "Add New Perfume Decant"}</h2>
+              <button className="admin-modal-close" onClick={() => setShowProductForm(false)}>
+                <i className="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <form className="admin-modal-form" onSubmit={handleProductFormSubmit}>
+              {productFormError && <div className="admin-form-error">{productFormError}</div>}
+
+              <div className="admin-form-row">
+                <div className="admin-form-group">
+                  <label>Perfume Name *</label>
+                  <input
+                    name="name"
+                    required
+                    placeholder="e.g. Aventus, Sauvage Elixir"
+                    value={productForm.name}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+                <div className="admin-form-group">
+                  <label>Brand / House *</label>
+                  <input
+                    name="brand"
+                    required
+                    placeholder="e.g. Creed, Dior, Lattafa"
+                    value={productForm.brand}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+              </div>
+
+              <div className="admin-form-row">
+                <div className="admin-form-group">
+                  <label>Category *</label>
+                  <select
+                    name="category"
+                    value={productForm.category}
+                    onChange={handleProductFormChange}
+                  >
+                    <option value="Middle Eastern">Middle Eastern</option>
+                    <option value="Designer">Designer</option>
+                    <option value="Niche">Niche</option>
+                  </select>
+                </div>
+                <div className="admin-form-group">
+                  <label>Scent Family</label>
+                  <input
+                    name="scentFamily"
+                    placeholder="e.g. Woody Spicy, Fresh Citrus"
+                    value={productForm.scentFamily}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+              </div>
+
+              <div className="admin-form-row">
+                <div className="admin-form-group">
+                  <label>Base Price (NPR) *</label>
+                  <input
+                    name="price"
+                    type="number"
+                    required
+                    placeholder="e.g. 1750"
+                    value={productForm.price}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+                <div className="admin-form-group">
+                  <label>Badge / Tag</label>
+                  <input
+                    name="badge"
+                    placeholder="e.g. Bestseller, Trending, Rare"
+                    value={productForm.badge}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+              </div>
+
+              <div className="admin-form-group">
+                <label>Image URL</label>
+                <input
+                  name="image"
+                  placeholder="https://... or /images/..."
+                  value={productForm.image}
+                  onChange={handleProductFormChange}
+                />
+              </div>
+
+              <div className="admin-form-group">
+                <label>Fragrance Description</label>
+                <textarea
+                  name="description"
+                  rows="3"
+                  placeholder="Notes, longevity, vibe and projection profile..."
+                  value={productForm.description}
+                  onChange={handleProductFormChange}
+                ></textarea>
+              </div>
+
+              <div className="admin-form-row checkbox-row">
+                <label className="admin-checkbox-label">
+                  <input
+                    type="checkbox"
+                    name="inStock"
+                    checked={productForm.inStock}
+                    onChange={handleProductFormChange}
+                  />
+                  <span>In Stock / Available for Sampling</span>
+                </label>
+              </div>
+
+              <div className="admin-modal-actions">
+                <button
+                  type="button"
+                  className="admin-btn-secondary"
+                  onClick={() => setShowProductForm(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="admin-btn-primary"
+                  disabled={productFormLoading}
+                >
+                  {productFormLoading ? "Saving..." : editingProduct ? "Update Product" : "Create Product"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
