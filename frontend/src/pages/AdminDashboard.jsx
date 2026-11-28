@@ -27,6 +27,7 @@ export default function AdminDashboard({ onLogout }) {
     name: "", brand: "", category: "Designer", scentFamily: "Woody Spicy",
     description: "", price: "", image: "", badge: "Bestseller",
     inStock: true,
+    price2ml: "", price5ml: "", price10ml: "",
   };
   const [showProductForm, setShowProductForm] = useState(false);
   const [editingProduct, setEditingProduct] = useState(null); // null = add mode
@@ -117,12 +118,18 @@ export default function AdminDashboard({ onLogout }) {
 
   const openEditForm = (p) => {
     setEditingProduct(p);
+    const p2 = p.samplePrices?.twoMl ?? (p.price ? Math.round(p.price * 0.45) : "");
+    const p5 = p.samplePrices?.fiveMl ?? (p.price || "");
+    const p10 = p.samplePrices?.tenMl ?? (p.price ? Math.round(p.price * 1.85) : "");
     setProductForm({
       name: p.name || "", brand: p.brand || "",
       category: p.category || "Designer", scentFamily: p.scentFamily || "Woody Spicy",
       description: p.description || "", price: p.price || "",
       image: p.image || "", badge: p.badge || "Bestseller",
       inStock: p.inStock !== false,
+      price2ml: p2,
+      price5ml: p5,
+      price10ml: p10,
     });
     setProductFormError("");
     setShowProductForm(true);
@@ -130,7 +137,21 @@ export default function AdminDashboard({ onLogout }) {
 
   const handleProductFormChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setProductForm((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
+    setProductForm((prev) => {
+      const updated = { ...prev, [name]: type === "checkbox" ? checked : value };
+      // Auto-suggest sample prices if base price is entered and sample prices were unset
+      if (name === "price" && value) {
+        const num = Number(value);
+        if (!isNaN(num) && num > 0) {
+          if (!prev.price2ml) updated.price2ml = Math.round(num * 0.45);
+          if (!prev.price5ml) updated.price5ml = num;
+          if (!prev.price10ml) updated.price10ml = Math.round(num * 1.85);
+        }
+      } else if (name === "price5ml" && value && !prev.price) {
+        updated.price = value;
+      }
+      return updated;
+    });
   };
 
   const handleProductFormSubmit = async (e) => {
@@ -138,7 +159,28 @@ export default function AdminDashboard({ onLogout }) {
     setProductFormError("");
     setProductFormLoading(true);
     try {
-      const payload = { ...productForm, price: Number(productForm.price) };
+      const basePrice = Number(productForm.price) || Number(productForm.price5ml) || 0;
+      const p2 = productForm.price2ml !== "" ? Number(productForm.price2ml) : Math.round(basePrice * 0.45);
+      const p5 = productForm.price5ml !== "" ? Number(productForm.price5ml) : basePrice;
+      const p10 = productForm.price10ml !== "" ? Number(productForm.price10ml) : Math.round(basePrice * 1.85);
+
+      const payload = {
+        name: productForm.name,
+        brand: productForm.brand,
+        category: productForm.category,
+        scentFamily: productForm.scentFamily,
+        description: productForm.description,
+        badge: productForm.badge,
+        image: productForm.image,
+        inStock: productForm.inStock,
+        price: basePrice,
+        samplePrices: {
+          twoMl: p2,
+          fiveMl: p5,
+          tenMl: p10,
+        },
+      };
+
       if (editingProduct) {
         const res = await axios.patch(`${API}/product/${editingProduct._id}`, payload);
         if (res.data.success) {
@@ -322,7 +364,18 @@ export default function AdminDashboard({ onLogout }) {
                         </td>
                         <td>{p.brand}</td>
                         <td><span className="category-pill">{p.category}</span></td>
-                        <td>Rs. {p.price}</td>
+                        <td>
+                          <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                            <span style={{ fontWeight: 700, color: "#fff" }}>Rs. {p.price}</span>
+                            <div style={{ display: "flex", gap: "6px", fontSize: "11px", color: "#888", flexWrap: "wrap" }}>
+                              <span>2ml: <strong style={{ color: "#c8a96e" }}>Rs. {p.samplePrices?.twoMl ?? Math.round(p.price * 0.45)}</strong></span>
+                              <span>•</span>
+                              <span>5ml: <strong style={{ color: "#c8a96e" }}>Rs. {p.samplePrices?.fiveMl ?? p.price}</strong></span>
+                              <span>•</span>
+                              <span>10ml: <strong style={{ color: "#c8a96e" }}>Rs. {p.samplePrices?.tenMl ?? Math.round(p.price * 1.85)}</strong></span>
+                            </div>
+                          </div>
+                        </td>
                         <td>
                           <div style={{ display: "flex", gap: "8px" }}>
                             <button className="table-action-btn edit" title="Edit Product" onClick={() => openEditForm(p)}>
@@ -452,12 +505,12 @@ export default function AdminDashboard({ onLogout }) {
 
               <div className="admin-form-row">
                 <div className="admin-form-group">
-                  <label>Base Price (NPR) *</label>
+                  <label>Base / Standard Price (NPR) *</label>
                   <input
                     name="price"
                     type="number"
                     required
-                    placeholder="e.g. 1750"
+                    placeholder="e.g. 950"
                     value={productForm.price}
                     onChange={handleProductFormChange}
                   />
@@ -468,6 +521,51 @@ export default function AdminDashboard({ onLogout }) {
                     name="badge"
                     placeholder="e.g. Bestseller, Trending, Rare"
                     value={productForm.badge}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+              </div>
+
+              {/* Decant Sample Pricing Section */}
+              <div className="admin-form-section-header">
+                <div className="admin-form-section-title">
+                  <i className="fa-solid fa-flask" style={{ color: "#c8a96e" }}></i>
+                  <span>Decant Sample Pricing (NPR)</span>
+                </div>
+                <span className="admin-form-section-hint">Custom rate per bottle size (auto-calculated from base price, or customize freely)</span>
+              </div>
+
+              <div className="admin-form-row sample-prices-row">
+                <div className="admin-form-group">
+                  <label>2 ml Decant *</label>
+                  <input
+                    name="price2ml"
+                    type="number"
+                    required
+                    placeholder="e.g. 450"
+                    value={productForm.price2ml}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+                <div className="admin-form-group">
+                  <label>5 ml Decant *</label>
+                  <input
+                    name="price5ml"
+                    type="number"
+                    required
+                    placeholder="e.g. 950"
+                    value={productForm.price5ml}
+                    onChange={handleProductFormChange}
+                  />
+                </div>
+                <div className="admin-form-group">
+                  <label>10 ml Decant *</label>
+                  <input
+                    name="price10ml"
+                    type="number"
+                    required
+                    placeholder="e.g. 1750"
+                    value={productForm.price10ml}
                     onChange={handleProductFormChange}
                   />
                 </div>

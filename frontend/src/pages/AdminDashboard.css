@@ -576,8 +576,40 @@
   gap: 16px;
 }
 
+.sample-prices-row {
+  grid-template-columns: 1fr 1fr 1fr;
+  background: #141414;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #222;
+}
+
+.admin-form-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+}
+
+.admin-form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.admin-form-section-hint {
+  font-size: 11px;
+  color: #777;
+}
+
 @media (max-width: 600px) {
-  .admin-form-row {
+  .admin-form-row,
+  .sample-prices-row {
     grid-template-columns: 1fr;
   }
 }
