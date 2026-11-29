@@ -211,7 +211,16 @@ function StorePage({
         onRemoveItem={(productId, size) =>
           setCart((prev) => prev.filter((i) => !(i.productId === productId && i.size === size)))
         }
-        onProceedCheckout={() => { setIsCartOpen(false); setIsCheckoutOpen(true); }}
+        onProceedCheckout={() => {
+          setIsCartOpen(false);
+          // Orders are linked to the account email, so require login before checkout
+          if (!user) {
+            showToast("Please sign in to place your order.");
+            navigate("/login");
+            return;
+          }
+          setIsCheckoutOpen(true);
+        }}
       />
       <CheckoutModal
         isOpen={isCheckoutOpen}
