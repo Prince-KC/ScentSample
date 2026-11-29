@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { API } from "../config/api";
 
-const CheckoutModal = ({ isOpen, onClose, items, onOrderSuccess }) => {
+const CheckoutModal = ({ isOpen, onClose, items, onOrderSuccess, user }) => {
   const [formData, setFormData] = useState({
     customerName: "",
     email: "",
@@ -14,6 +14,17 @@ const CheckoutModal = ({ isOpen, onClose, items, onOrderSuccess }) => {
   const [loading, setLoading] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
+
+  // Prefill with the logged-in customer's details so the order shows up in "My Orders"
+  useEffect(() => {
+    if (isOpen && user) {
+      setFormData((prev) => ({
+        ...prev,
+        customerName: prev.customerName || user.name || "",
+        email: user.email || prev.email,
+      }));
+    }
+  }, [isOpen, user]);
 
   if (!isOpen) return null;
 
@@ -27,6 +38,7 @@ const CheckoutModal = ({ isOpen, onClose, items, onOrderSuccess }) => {
 
     const orderPayload = {
       ...formData,
+      email: user?.email || formData.email,
       items: items.map((i) => ({
         productId: i.productId,
         name: i.name,
@@ -121,6 +133,9 @@ const CheckoutModal = ({ isOpen, onClose, items, onOrderSuccess }) => {
                     required
                     placeholder="name@example.com"
                     value={formData.email}
+                    readOnly={!!user}
+                    title={user ? "Orders are linked to your account email" : undefined}
+                    style={user ? { opacity: 0.7, cursor: "not-allowed" } : undefined}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   />
                 </div>

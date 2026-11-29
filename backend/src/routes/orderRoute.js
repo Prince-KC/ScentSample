@@ -65,7 +65,8 @@ orderRoute.delete("/:id", async (req, res) => {
 // Get orders by customer email
 orderRoute.get("/customer/:email", async (req, res) => {
   try {
-    const result = await Order.find({ email: req.params.email }).sort({ createdAt: -1 });
+    const escaped = req.params.email.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const result = await Order.find({ email: new RegExp(`^${escaped}$`, "i") }).sort({ createdAt: -1 });
     res.status(200).json({ success: true, message: "Customer orders fetched", result });
   } catch (error) {
     res.status(400).json({ success: false, message: error.message });

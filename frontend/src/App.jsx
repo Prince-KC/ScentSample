@@ -217,6 +217,7 @@ function StorePage({
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         items={cart}
+        user={user}
         onOrderSuccess={() => {
           setCart([]);
           showToast("Order placed successfully! ScentSampleNepal will contact you shortly.");

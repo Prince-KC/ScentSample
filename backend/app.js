@@ -27,7 +27,10 @@ app.use(async (req, res, next) => {
     await connectToDb();
     next();
   } catch (error) {
-    res.status(500).json({ success: false, message: "Database connection failed" });
+    const reason = !process.env.MONGO_URI
+      ? "MONGO_URI environment variable is not set on the server"
+      : error.message;
+    res.status(500).json({ success: false, message: `Database connection failed: ${reason}` });
   }
 });
 
