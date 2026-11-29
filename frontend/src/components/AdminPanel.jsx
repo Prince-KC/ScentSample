@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API } from "../config/api";
 import { defaultProducts } from "../data/defaultProducts";
 
 // This Admin Panel implements all the assignment MERN features:
@@ -32,7 +33,7 @@ const AdminPanel = ({ isOpen, onClose, onRefreshProducts }) => {
 
   const fetchProducts = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/product");
+      const res = await axios.get(`${API}/product`);
       if (res.data.success) {
         setProducts(res.data.result);
       }
@@ -43,7 +44,7 @@ const AdminPanel = ({ isOpen, onClose, onRefreshProducts }) => {
 
   const fetchUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:8000/user");
+      const res = await axios.get(`${API}/user`);
       if (res.data.success) {
         setUsers(res.data.result);
       }
@@ -86,12 +87,12 @@ const AdminPanel = ({ isOpen, onClose, onRefreshProducts }) => {
     try {
       if (editingProduct) {
         // Update Product
-        await axios.patch(`http://localhost:8000/product/${editingProduct._id}`, payload);
+        await axios.patch(`${API}/product/${editingProduct._id}`, payload);
         alert("Perfume updated successfully!");
         setEditingProduct(null);
       } else {
         // Create Product
-        await axios.post("http://localhost:8000/product", payload);
+        await axios.post(`${API}/product`, payload);
         alert("Perfume created successfully!");
       }
 
@@ -124,7 +125,7 @@ const AdminPanel = ({ isOpen, onClose, onRefreshProducts }) => {
     if (!window.confirm(`Are you sure you want to delete "${name}"?`)) return;
 
     try {
-      await axios.delete(`http://localhost:8000/product/${id}`);
+      await axios.delete(`${API}/product/${id}`);
       alert("Product deleted successfully.");
       fetchProducts();
       onRefreshProducts();

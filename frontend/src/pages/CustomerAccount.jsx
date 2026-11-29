@@ -3,7 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./CustomerAccount.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+import { API } from "../config/api";
 
 const STATUS_COLORS = {
   Processing: { bg: "#1a1a2e", color: "#6fa3ef", border: "#6fa3ef33" },

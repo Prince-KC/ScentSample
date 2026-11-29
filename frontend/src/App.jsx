@@ -20,7 +20,7 @@ import LoginPage from "./pages/LoginPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import CustomerAccount from "./pages/CustomerAccount";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+import { API } from "./config/api";
 
 function StorePage({
   products, loading, user, onLogout,

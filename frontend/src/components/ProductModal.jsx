@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API } from "../config/api";
 
 const ProductModal = ({ product, onClose, onAddToCart }) => {
   const [selectedSize, setSelectedSize] = useState("fiveMl");
@@ -10,7 +11,7 @@ const ProductModal = ({ product, onClose, onAddToCart }) => {
   useEffect(() => {
     if (product?._id) {
       axios
-        .get(`http://localhost:8000/review/product/${product._id}`)
+        .get(`${API}/review/product/${product._id}`)
         .then((res) => {
           if (res.data.success) {
             setReviews(res.data.result);
@@ -37,7 +38,7 @@ const ProductModal = ({ product, onClose, onAddToCart }) => {
 
     setSubmittingReview(true);
     try {
-      const res = await axios.post("http://localhost:8000/review", {
+      const res = await axios.post(`${API}/review`, {
         productId: product._id,
         userName: newReview.userName,
         rating: Number(newReview.rating),

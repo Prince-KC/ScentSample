@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API } from "../config/api";
 
 const CheckoutModal = ({ isOpen, onClose, items, onOrderSuccess }) => {
   const [formData, setFormData] = useState({
@@ -39,7 +40,7 @@ const CheckoutModal = ({ isOpen, onClose, items, onOrderSuccess }) => {
     };
 
     try {
-      const res = await axios.post("http://localhost:8000/order", orderPayload);
+      const res = await axios.post(`${API}/order`, orderPayload);
       if (res.data.success) {
         setPlacedOrder(res.data.result);
         setOrderComplete(true);

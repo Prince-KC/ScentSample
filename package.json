@@ -13,5 +13,22 @@
     "seed": "cd backend && node src/seedData.js",
     "build": "cd frontend && npm run build"
   },
-  "keywords": ["perfume", "decants", "mern", "gymshark", "scentsample", "nepal"]
+  "keywords": [
+    "perfume",
+    "decants",
+    "mern",
+    "gymshark",
+    "scentsample",
+    "nepal"
+  ],
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.9.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

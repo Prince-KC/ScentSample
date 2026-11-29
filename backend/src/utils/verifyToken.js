@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-const SECRET_KEY = "SCENT_SAMPLE_NEPAL_SECRET_KEY_2026";
+const SECRET_KEY = process.env.JWT_SECRET || "SCENT_SAMPLE_NEPAL_SECRET_KEY_2026";
 
 const verifyToken = (req, res, next) => {
   try {

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API } from "../config/api";
 
 const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
   const [isLogin, setIsLogin] = useState(true);
@@ -15,8 +16,8 @@ const AuthModal = ({ isOpen, onClose, onAuthSuccess }) => {
     setLoading(true);
 
     const url = isLogin
-      ? "http://localhost:8000/user/login"
-      : "http://localhost:8000/user/register";
+      ? `${API}/user/login`
+      : `${API}/user/register`;
 
     try {
       const res = await axios.post(url, formData);
