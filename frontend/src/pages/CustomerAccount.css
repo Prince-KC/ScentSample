@@ -2,8 +2,8 @@
 .account-page {
   display: flex;
   min-height: 100vh;
-  background: #0a0a0a;
-  color: #fff;
+  background: #ffffff;
+  color: #000000;
   font-family: inherit;
 }
 
@@ -11,8 +11,8 @@
 .account-sidebar {
   width: 260px;
   min-height: 100vh;
-  background: #111;
-  border-right: 1px solid #1e1e1e;
+  background: #eeeeee;
+  border-right: 1px solid #e1e1e1;
   display: flex;
   flex-direction: column;
   padding: 32px 20px;
@@ -26,7 +26,7 @@
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 0.08em;
-  color: #fff;
+  color: #000000;
   cursor: pointer;
   text-transform: uppercase;
   padding: 0 8px;
@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #1a1a1a;
+  background: #e5e5e5;
   border-radius: 10px;
   padding: 14px;
 }
@@ -50,7 +50,7 @@
   height: 40px;
   border-radius: 50%;
   background: #c8a96e;
-  color: #000;
+  color: #000000;
   font-size: 16px;
   font-weight: 800;
   display: flex;
@@ -62,12 +62,12 @@
 .account-name {
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: #000000;
 }
 
 .account-email {
   font-size: 11px;
-  color: #666;
+  color: #999999;
   margin-top: 2px;
   word-break: break-all;
 }
@@ -87,7 +87,7 @@
   border-radius: 8px;
   border: none;
   background: transparent;
-  color: #666;
+  color: #999999;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -98,13 +98,13 @@
 }
 
 .account-nav-item:hover {
-  background: #1a1a1a;
-  color: #fff;
+  background: #e5e5e5;
+  color: #000000;
 }
 
 .account-nav-item.active {
-  background: #1e1e1e;
-  color: #fff;
+  background: #e1e1e1;
+  color: #000000;
 }
 
 .account-nav-item.logout {
@@ -120,7 +120,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-top: 1px solid #1e1e1e;
+  border-top: 1px solid #e1e1e1;
   padding-top: 16px;
 }
 
@@ -149,7 +149,7 @@
 
 .account-section-header p {
   font-size: 13px;
-  color: #555;
+  color: #aaaaaa;
   margin: 0;
 }
 
@@ -161,7 +161,7 @@
   align-items: center;
   gap: 12px;
   padding: 80px 20px;
-  color: #444;
+  color: #bbbbbb;
   text-align: center;
 }
 
@@ -173,19 +173,19 @@
 .account-empty h3 {
   font-size: 18px;
   font-weight: 800;
-  color: #555;
+  color: #aaaaaa;
 }
 
 .account-empty p {
   font-size: 13px;
-  color: #444;
+  color: #bbbbbb;
 }
 
 .account-cta {
   margin-top: 8px;
   padding: 12px 28px;
   background: #c8a96e;
-  color: #000;
+  color: #000000;
   border: none;
   border-radius: 8px;
   font-size: 12px;
@@ -208,8 +208,8 @@
 }
 
 .order-card {
-  background: #111;
-  border: 1px solid #1e1e1e;
+  background: #eeeeee;
+  border: 1px solid #e1e1e1;
   border-radius: 12px;
   padding: 20px 24px;
   display: flex;
@@ -227,13 +227,13 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #fff;
+  color: #000000;
   margin-right: 12px;
 }
 
 .order-date {
   font-size: 11px;
-  color: #555;
+  color: #aaaaaa;
 }
 
 .order-status-badge {
@@ -261,8 +261,8 @@
 
 .order-item-pill {
   font-size: 11px;
-  color: #aaa;
-  background: #1a1a1a;
+  color: #555555;
+  background: #e5e5e5;
   border-radius: 20px;
   padding: 4px 10px;
 }
@@ -276,21 +276,21 @@
 
 .order-address {
   font-size: 11px;
-  color: #555;
+  color: #aaaaaa;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .order-address i {
-  color: #333;
+  color: #cccccc;
   font-size: 10px;
 }
 
 /* Profile */
 .profile-card {
-  background: #111;
-  border: 1px solid #1e1e1e;
+  background: #eeeeee;
+  border: 1px solid #e1e1e1;
   border-radius: 12px;
   padding: 36px;
   display: flex;
@@ -303,7 +303,7 @@
   height: 72px;
   border-radius: 50%;
   background: #c8a96e;
-  color: #000;
+  color: #000000;
   font-size: 28px;
   font-weight: 800;
   display: flex;
@@ -323,7 +323,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  border-bottom: 1px solid #1a1a1a;
+  border-bottom: 1px solid #e5e5e5;
   padding-bottom: 16px;
 }
 
@@ -337,11 +337,11 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #555;
+  color: #aaaaaa;
 }
 
 .profile-value {
   font-size: 15px;
   font-weight: 600;
-  color: #fff;
+  color: #000000;
 }

@@ -367,7 +367,7 @@ export default function AdminDashboard({ onLogout }) {
                         <td><span className="category-pill">{p.category}</span></td>
                         <td>
                           <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                            <span style={{ fontWeight: 700, color: "#fff" }}>Rs. {p.price}</span>
+                            <span style={{ fontWeight: 700, color: "#000" }}>Rs. {p.price}</span>
                             <div style={{ display: "flex", gap: "6px", fontSize: "11px", color: "#888", flexWrap: "wrap" }}>
                               <span>2ml: <strong style={{ color: "#c8a96e" }}>Rs. {p.samplePrices?.twoMl ?? Math.round(p.price * 0.45)}</strong></span>
                               <span>•</span>

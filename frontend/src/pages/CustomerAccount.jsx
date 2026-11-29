@@ -6,9 +6,9 @@ import "./CustomerAccount.css";
 import { API } from "../config/api";
 
 const STATUS_COLORS = {
-  Processing: { bg: "#1a1a2e", color: "#6fa3ef", border: "#6fa3ef33" },
-  Dispatched: { bg: "#1a2a1a", color: "#6fe090", border: "#6fe09033" },
-  Delivered: { bg: "#1a2a1a", color: "#c8a96e", border: "#c8a96e33" },
+  Processing: { bg: "#eef4fd", color: "#2f6fd6", border: "#2f6fd633" },
+  Dispatched: { bg: "#ecf8f0", color: "#23914b", border: "#23914b33" },
+  Delivered: { bg: "#faf5ec", color: "#a8843f", border: "#a8843f33" },
 };
 
 export default function CustomerAccount({ user, onLogout }) {
